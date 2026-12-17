@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "entries": {
+    "01 Makanan/01_tumis_ayam_dan_sayur.mp4": {
+      "tags": [
+        "food",
+        "cooking",
+        "chicken",
+        "hands",
+        "close-up"
+      ],
+      "description": "Tangan menumis ayam dan sayur di wajan."
+    },
+    "01 Makanan/02_tuang_kopi_etiopia.mp4": {
+      "tags": [
+        "food",
+        "coffee",
+        "drink",
+        "hands",
+        "close-up"
+      ],
+      "description": "Kopi Etiopia dituangkan ke dalam cangkir."
+    },
+    "01 Makanan/03_masak_nasi_goreng.mp4": {
+      "tags": [
+        "human",
+        "food",
+        "cooking",
+        "indoor"
+      ],
+      "description": "Juru masak mengaduk nasi goreng."
+    },
+    "02 Outdoor Scenery/01_air_terjun_mma_legage.mp4": {
+      "tags": [
+        "outdoor",
+        "nature",
+        "waterfall"
+      ],
+      "description": "Air terjun mengalir di dinding batu."
+    },
+    "02 Outdoor Scenery/02_aurora_utah_timelapse.mp4": {
+      "tags": [
+        "outdoor",
+        "nature",
+        "aurora",
+        "sky",
+        "timelapse"
+      ],
+      "description": "Timelapse aurora ungu di Utah."
+    },
+    "02 Outdoor Scenery/03_lautan_awan_dari_pesawat.mp4": {
+      "tags": [
+        "outdoor",
+        "nature",
+        "clouds",
+        "plane",
+        "sky"
+      ],
+      "description": "Pemandangan awan dari jendela pesawat."
+    },
+    "03 Shooting BTS/01_behind_the_scenes_green_screen.mp4": {
+      "tags": [
+        "human",
+        "shooting",
+        "green-screen",
+        "studio",
+        "camera"
+      ],
+      "description": "Talent dan kru berada di set green screen."
+    },
+    "03 Shooting BTS/02_behind_the_scenes_shooting_underwater.mp4": {
+      "tags": [
+        "human",
+        "shooting",
+        "underwater",
+        "camera"
+      ],
+      "description": "Operator merekam adegan di bawah air."
+    },
+    "03 Shooting BTS/03_behind_the_scenes_setup_stop_motion.mp4": {
+      "tags": [
+        "human",
+        "shooting",
+        "studio",
+        "timelapse",
+        "stop-motion"
+      ],
+      "description": "Kru menyiapkan set stop-motion."
+    },
+    "04 Main Content A-Roll/01_opening_take01_talking_head.mp4": {
+      "tags": [
+        "human",
+        "interview",
+        "talking-head",
+        "opening",
+        "studio"
+      ],
+      "description": "Cuplikan wawancara dengan Amber Straughn."
+    },
+    "04 Main Content A-Roll/02_opening_take02_talking_head.mp4": {
+      "tags": [
+        "human",
+        "interview",
+        "talking-head",
+        "opening",
+        "studio"
+      ],
+      "description": "Cuplikan wawancara dengan John Bolten."
+    },
+    "04 Main Content A-Roll/03_opening_take03_talking_head.mp4": {
+      "tags": [
+        "human",
+        "interview",
+        "talking-head",
+        "opening",
+        "studio"
+      ],
+      "description": "Cuplikan wawancara dengan Nicholeen Viall-Kepko."
+    },
+    "05 B-Roll/01_insert_kereta_jakarta_mrt.mp4": {
+      "tags": [
+        "b-roll",
+        "transit",
+        "train",
+        "city",
+        "jakarta"
+      ],
+      "description": "Kereta MRT melintas di stasiun Jakarta."
+    },
+    "05 B-Roll/02_insert_tangan_mengetik.mp4": {
+      "tags": [
+        "b-roll",
+        "typing",
+        "keyboard",
+        "hands",
+        "close-up"
+      ],
+      "description": "Close-up tangan mengetik di laptop."
+    },
+    "05 B-Roll/03_establishing_marrickville_timelapse.mp4": {
+      "tags": [
+        "b-roll",
+        "outdoor",
+        "city",
+        "timelapse",
+        "sky"
+      ],
+      "description": "Establishing shot Marrickville menjelang malam."
+    },
+    "06 Gambar/01_still_tumis_ayam.jpg": {
+      "tags": [
+        "food",
+        "cooking",
+        "hands",
+        "close-up",
+        "still"
+      ],
+      "description": "Still ayam dan sayur di wajan."
+    },
+    "06 Gambar/02_still_aurora.jpg": {
+      "tags": [
+        "outdoor",
+        "nature",
+        "aurora",
+        "sky",
+        "still"
+      ],
+      "description": "Still aurora di langit Utah."
+    },
+    "06 Gambar/03_still_set_green_screen.jpg": {
+      "tags": [
+        "human",
+        "shooting",
+        "green-screen",
+        "studio",
+        "still"
+      ],
+      "description": "Still talent dan kru di set green screen."
+    },
+    "06 Gambar/04_still_interview_nasa.jpg": {
+      "tags": [
+        "human",
+        "interview",
+        "talking-head",
+        "studio",
+        "still"
+      ],
+      "description": "Still dari wawancara NASA dengan Amber Straughn."
+    },
+    "07 Audio/01_room_tone_studio.wav": {
+      "tags": [
+        "ambience",
+        "room-tone",
+        "studio"
+      ],
+      "description": "Noise lantai studio sintetis."
+    },
+    "07 Audio/02_outdoor_wind.wav": {
+      "tags": [
+        "ambience",
+        "outdoor",
+        "nature",
+        "wind"
+      ],
+      "description": "Ambience angin sintetis."
+    },
+    "07 Audio/03_transition_whoosh.wav": {
+      "tags": [
+        "sfx",
+        "transition",
+        "whoosh"
+      ],
+      "description": "Efek sapuan pendek sintetis."
+    },
+    "07 Audio/04_camera_shutter.wav": {
+      "tags": [
+        "sfx",
+        "camera",
+        "shutter",
+        "shooting"
+      ],
+      "description": "Efek bunyi tombol shutter sintetis."
+    }
+  }
+}

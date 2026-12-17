@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id" data-type="software">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="page-type" content="software"><meta name="site-kind" content="software"><title>Media Filter</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1010;--surface:#151919;--edge:#2d3432;--white:#edf2ef;--muted:#a6b3ad;--accent:#c3f68b;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,"Cascadia Code",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 var(--sans)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}h1,h2,p{margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px clamp(16px,4vw,54px);border-bottom:1px solid var(--edge);background:#141817}.brand,.actions,.chips{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.brand{font-weight:750;font-size:16px}.logo{width:30px;height:30px;border-radius:7px;background:var(--accent);color:#15240d;display:grid;place-items:center;font-size:20px}.offline,.label{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}.offline{border:1px solid #475c41;color:var(--accent);border-radius:99px;padding:6px 10px}.btn{border:1px solid var(--edge);background:#212827;padding:8px 13px;border-radius:8px;white-space:nowrap}.btn:hover,.chip:hover{background:#303a36}.btn.primary{background:var(--accent);border-color:var(--accent);color:#17240e;font-weight:750}.btn.primary:hover{background:#ddffb7}
+main{max-width:1440px;margin:auto;padding:30px clamp(16px,4vw,54px) 46px}.label{color:var(--accent)}h1{font-size:clamp(26px,4vw,43px);letter-spacing:-.04em;margin:4px 0 3px}.muted{color:var(--muted)}.help{color:var(--muted);font-size:13px}.workspace{display:grid;grid-template-columns:210px minmax(270px,1fr) minmax(230px,.65fr);gap:12px;margin-top:24px;align-items:start}.panel{min-width:0;background:var(--surface);border:1px solid var(--edge);border-radius:13px;overflow:hidden}.panel-head{padding:14px 15px;border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:8px}.panel-head h2{font-size:14px}.inside{padding:14px}.sources{display:grid;gap:5px;margin-top:10px}.source{display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left;border:1px solid transparent;background:none;border-radius:7px;padding:8px;color:var(--muted)}.source span:first-child{overflow-wrap:anywhere}.source span:last-child{font:11px var(--mono)}.source[aria-pressed=true]{background:#263323;border-color:#475e3e;color:var(--accent)}.source:hover{background:#26302a}.search-tools{display:grid;gap:11px;padding:13px;border-bottom:1px solid var(--edge)}.searchbox{display:flex;align-items:center;gap:9px;border:1px solid #46524b;background:#101514;border-radius:8px;padding:1px 9px 1px 12px}.searchbox:focus-within{border-color:var(--accent)}.searchbox input{border:0;background:none;outline:none;width:100%;min-width:0;padding:9px 0}.searchbox input:focus-visible{outline:none}.searchbox input::placeholder{color:#a6b3ad}.chip,.clear{border:1px solid var(--edge);background:transparent;border-radius:6px;padding:4px 8px;font-size:12px;color:var(--muted)}.chip[aria-pressed=true]{border-color:#56704b;background:#253125;color:var(--accent)}.clear{white-space:nowrap}.result-meta{padding:10px 14px;font:12px var(--mono);color:var(--muted);border-bottom:1px solid var(--edge)}.results{max-height:590px;overflow:auto}.row{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(65px,auto);gap:9px;align-items:center;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--edge);background:none}.row:last-child{border-bottom:0}.row:hover,.row[aria-pressed=true]{background:#223028}.row[aria-pressed=true]{box-shadow:inset 3px 0 var(--accent)}.row:focus-visible{outline-offset:-3px}.kind{display:grid;place-items:center;background:#23342b;color:#cbf4c6;border-radius:7px;height:33px;font:600 10px var(--mono)}.kind[data-kind="image"]{background:#303940;color:#d2efff}.kind[data-kind="audio"]{background:#433623;color:#ffe3ac}.file-name{display:block;font-weight:650;overflow-wrap:anywhere}.filepath{display:block;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.date{color:var(--muted);font:10px var(--mono);text-align:right}.empty{padding:29px 16px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--white);margin-bottom:4px}.stage{min-height:140px;aspect-ratio:16 / 10;display:grid;place-items:center;background:radial-gradient(ellipse at 42% 26%,#273a2e,#101612 73%);border-radius:9px;border:1px solid var(--edge);overflow:hidden;text-align:center;color:var(--muted);padding:5px}.stage img,.stage video{display:block;max-width:100%;width:100%;height:100%;max-height:330px;object-fit:contain}.stage audio{width:100%}.detail{margin-top:12px;overflow-wrap:anywhere}.detail h3{font-size:15px;margin:0 0 6px}.detail dl{margin:10px 0;display:grid;gap:6px}.detail dl div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--edge);padding-bottom:5px}.detail dt{color:var(--muted)}.detail dd{margin:0;text-align:right}.original{display:inline-block;color:var(--accent);margin-top:4px}.feedback{margin-top:14px;color:var(--muted);min-height:22px}.tip{border-top:1px solid var(--edge);padding-top:10px;margin-top:12px}
+@media(max-width:980px){.workspace{grid-template-columns:160px minmax(250px,1fr)}.preview{grid-column:2}.results{max-height:450px}}
+@media(max-width:640px){.top{align-items:flex-start}.offline{font-size:9px}.workspace{grid-template-columns:minmax(0,1fr);margin-top:16px}.preview{grid-column:auto}.actions{margin-top:13px}.sources{display:flex;flex-wrap:wrap}.source{gap:7px}.sources .source{max-width:100%}.row{grid-template-columns:33px minmax(0,1fr) auto}.results{max-height:330px}main{padding-top:19px}}
+
+/* Playback desk: ink surfaces, warm controls, and a single workbench. */
+:root{--bg:#111210;--surface:#181916;--edge:#383a32;--white:#f4f0e7;--muted:#b6b5a9;--accent:#eccc9a;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+::selection{background:var(--accent);color:#211b13}
+.top{background:#151611;padding-inline:max(clamp(16px,4vw,54px),calc((100vw - 1332px)/2))}
+.logo{color:#211b13;border-radius:6px}.offline{border:0;letter-spacing:.03em;color:var(--muted);font-family:var(--sans);display:flex;align-items:center;gap:7px}
+.offline::before{content:"";width:7px;height:7px;border-radius:50%;background:#a1c297}
+h1{font-size:2.25rem;font-weight:680;letter-spacing:-.035em;margin-bottom:5px}
+.workspace{border:1px solid var(--edge);border-radius:13px;overflow:hidden;gap:0;grid-template-columns:minmax(156px,.53fr) minmax(290px,1.5fr) minmax(230px,1fr);align-items:stretch}
+.panel{border:0;border-radius:0}.panel+.panel{border-left:1px solid var(--edge)}
+.panel-head{min-height:49px}.panel-head h2{font-size:15px;font-weight:670}
+.mode-label{font-size:11px;letter-spacing:.02em;color:var(--muted);text-align:right;white-space:nowrap}
+.btn,.row,.chip,.source,.example{transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease}
+.btn{background:#22231e}.btn:hover,.chip:hover,.example:hover,.source:hover,.row:hover{background:#2c2c25}
+.btn.primary{color:#241d14}.btn.primary:hover{background:#f8ddb2}
+.btn:active,.chip:active,.example:active{background:#3e382c}.btn:disabled:hover{background:inherit}.btn.primary:disabled:hover{background:var(--accent)}
+.searchbox{background:#11120f;border-color:#54554a;color:var(--muted);min-height:48px}
+.searchbox svg{flex:none}.searchbox input{color:var(--white);caret-color:var(--accent);font-size:16px}
+.searchbox input::placeholder{color:var(--muted)}.searchbox input::-webkit-search-cancel-button{display:none}.examples{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.example,.file-tag{border:1px solid var(--edge);border-radius:5px;background:transparent;color:var(--muted);font-size:12px;padding:3px 7px}
+.example[aria-pressed="true"],.chip[aria-pressed="true"],.source[aria-pressed="true"]{border-color:#756348;background:#30271c;color:var(--accent)}
+.result-meta{background:#151610;font-variant-numeric:tabular-nums}
+.row[aria-pressed="true"]{background:#30271c;box-shadow:inset 0 1px var(--edge),inset 0 -1px var(--edge)}
+.kind[data-kind]{background:#262821;color:#e5dfd0}
+.stage{background:#10110e;border-color:var(--edge);border-radius:7px}
+.file-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.file-tag{overflow-wrap:anywhere}
+.match-tag{display:block;color:var(--accent);font-size:11px;overflow-wrap:anywhere}.media-desc{margin-top:7px;color:var(--muted)}
+@media(max-width:1040px){.workspace{grid-template-columns:156px minmax(0,1fr)}.preview{grid-column:2;border-top:1px solid var(--edge)}}
+@media(max-width:640px){h1{font-size:1.8rem}.workspace{grid-template-columns:minmax(0,1fr)}.preview{grid-column:auto}.panel+.panel{border-left:0;border-top:1px solid var(--edge)}.example,.chip{min-height:32px}.row{min-height:48px}.mode-label{white-space:normal}.sources{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 6px}.source{flex:0 0 auto;white-space:nowrap}.tip{display:none}.file-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14m8-14v14M3 10h5m-5 4h5m8-4h5m-5 4h5"/></svg></span> Media Filter</div><span class="offline">Berjalan lokal</span></header>
+<main>
+<h1>Pustaka footage</h1>
+<p class="muted">Cari video, gambar, dan audio dari folder project di perangkat ini.</p>
+<div class="actions" style="margin-top:16px">
+<button class="btn primary" id="addFolder" type="button">+ Pilih folder</button>
+<button class="btn" id="addFiles" type="button">Pilih file</button>
+<button class="btn" id="resetIndex" type="button" disabled>Kosongkan indeks</button>
+<input id="folderInput" type="file" webkitdirectory multiple hidden>
+<input id="filesInput" type="file" accept="video/*,image/*,audio/*,.mkv,.mxf,.braw,.r3d,.dng,.heic,.aiff" multiple hidden>
+</div>
+<div class="workspace">
+<aside class="panel" aria-label="Folder sumber">
+<div class="panel-head"><h2>Folder sumber</h2></div><div class="inside"><p class="help" id="sourceHelp">Untuk ikut memuat tag, pilih folder induk Footage Sample.</p><div id="sources" class="sources"></div><p class="tip help">File tetap di perangkat. Indeks direset saat halaman ditutup atau dimuat ulang.</p></div>
+</aside>
+<section class="panel" aria-label="Pustaka media">
+<div class="panel-head"><h2>AI Search</h2><span class="mode-label">Demo metadata</span></div>
+<div class="search-tools">
+<div class="searchbox"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input id="query" type="search" autocomplete="off" spellcheck="false" aria-label="Cari nama file, folder, atau tag" placeholder="Cari nama file, folder, atau tag…"><button id="clearQuery" class="clear" type="button" hidden>Hapus</button></div>
+<div class="examples" id="examples" aria-label="Contoh pencarian"><span>Coba</span><button type="button" class="example" data-query="human">human</button><button type="button" class="example" data-query="outdoor">outdoor</button><button type="button" class="example" data-query="ambience">ambience</button></div>
+<div class="chips" id="kinds" aria-label="Jenis media">
+<button type="button" class="chip" data-kind="all" aria-pressed="true">Semua</button><button type="button" class="chip" data-kind="video" aria-pressed="false">Video</button><button type="button" class="chip" data-kind="image" aria-pressed="false">Gambar</button><button type="button" class="chip" data-kind="audio" aria-pressed="false">Audio</button>
+</div>
+<!-- HERMES: sisipkan kontrol Dari / Sampai di sini. Lihat README.md. -->
+</div>
+<div class="result-meta" id="count" aria-live="polite"></div>
+<div class="results" id="results"></div>
+</section>
+<aside class="panel preview" aria-label="Pratinjau"><div class="panel-head"><h2>Pratinjau</h2><span class="label" id="detailKind"></span></div>
+<div class="inside"><div id="stage" class="stage">Pilih satu file untuk melihatnya.</div><p id="previewStatus" class="help" role="status"></p><div id="detail" class="detail"></div></div></aside>
+</div>
+<p class="feedback" id="feedback" role="status">Buka folder dari perangkat ini untuk mulai.</p>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const files = new Map();
+const state = { query: "", kind: "all", source: "all", selected: null, importing: false };
+// Alias terkurasi untuk demo, bukan deteksi objek atau model AI.
+const tagAliases = new Map([
+  ["human","human"],["person","human"],["people","human"],["orang","human"],["manusia","human"],
+  ["outdoor","outdoor"],["alam","nature"],["pemandangan","nature"],["makanan","food"],
+  ["ambience","ambience"],["suasana","ambience"],["interview","interview"],["wawancara","interview"],
+  ["shooting","shooting"],["keyboard","keyboard"],["sky","sky"],["langit","sky"]
+]);
+let currentPreview = { id: null, url: null };
+const extSets = {
+  video: new Set("mp4 mov m4v webm mkv avi mxf braw r3d mpg mpeg mts".split(" ")),
+  image: new Set("jpg jpeg png webp gif avif heic heif dng tif tiff bmp".split(" ")),
+  audio: new Set("mp3 wav aac m4a flac ogg opus aif aiff".split(" "))
+};
+const tags = {video:"Video",image:"Gambar",audio:"Audio"};
+const sorts = new Intl.Collator("id", {numeric:true,sensitivity:"base"});
+const dateFmt = new Intl.DateTimeFormat("id-ID",{day:"2-digit",month:"short",year:"numeric"});
+function prettySize(n) {
+  if(n<1024) return n+" B";
+  const units=["KB","MB","GB","TB"]; let u=-1;
+  do {n/=1024;u++;} while(n>=1024&&u<units.length-1);
+  return new Intl.NumberFormat("id-ID",{maximumFractionDigits:1}).format(n)+" "+units[u];
+}
+function mediaKind(file, ext) {
+  for(const kind of Object.keys(extSets)) if(extSets[kind].has(ext)) return kind;
+  const mime=file.type.split("/")[0];
+  return Object.hasOwn(extSets,mime) && ext!=="svg" ? mime : null;
+}
+function entryFromFile(file) {
+  const ext=file.name.includes(".")?file.name.split(".").pop().toLowerCase():"";
+  const kind=mediaKind(file,ext);
+  if(!kind) return null;
+  const path=file.webkitRelativePath||file.name;
+  const parts=path.split("/");
+  const source=parts.length>2?parts.slice(0,2).join("/"):parts.length>1?parts[0]:"File lepas";
+  const id=JSON.stringify([path,file.size,file.lastModified]);
+  return {id,file,name:file.name,path,source,kind,ext,modifiedAt:file.lastModified,tags:[],description:""};
+}
+function fold(s) {return s.normalize("NFKD").replace(/\p{Diacritic}/gu,"").toLowerCase();}
+function matchesMedia(entry, filters) {
+  if(filters.source!=="all"&&entry.source!==filters.source) return false;
+  if(filters.kind!=="all"&&entry.kind!==filters.kind) return false;
+  const text=fold([entry.path,entry.name,entry.description,...entry.tags].join(" "));
+  const words=fold(filters.query.trim()).split(/\s+/).filter(Boolean);
+  if(!words.every(token=>{
+    const canonical=tagAliases.get(token);
+    return canonical ? entry.tags.includes(canonical) : text.includes(token);
+  })) return false;
+  // HERMES: tambah filter modifiedAt di sini. modifiedAt dalam epoch millisecond.
+  return true;
+}
+function element(type, text, klass) {
+  const node=document.createElement(type);
+  if(text!=null) node.textContent=text;
+  if(klass) node.className=klass;
+  return node;
+}
+const manifestName="media-tags.json";
+async function collectMetadata(list) {
+  const map=new Map();let errors=0;
+  for(const manifest of list.filter(file=>file.name===manifestName)){
+    try {
+      if(manifest.size>1024*1024)throw Error("Manifest terlalu besar");
+      const raw=JSON.parse(await manifest.text());
+      if(raw?.version!==1||!raw.entries||typeof raw.entries!=="object"||Array.isArray(raw.entries))throw Error("Versi metadata tidak valid");
+      const location=manifest.webkitRelativePath||manifest.name;
+      const parent=location.slice(0,location.length-manifest.name.length);
+      for(const [relative,item] of Object.entries(raw.entries)){
+        if(!relative||relative.split("/").some(p=>!p||p===".."||p===".")||relative.includes(String.fromCharCode(92))||!item||!Array.isArray(item.tags))continue;
+        const tags=[...new Set(item.tags.filter(t=>typeof t==="string").map(t=>fold(t.trim())).filter(t=>/^[a-z0-9-]{1,32}$/.test(t)))].slice(0,32);
+        const description=typeof item.description==="string"?item.description.slice(0,350):"";
+        map.set(parent+relative,{tags,description});
+      }
+    }catch{errors++;}
+  }
+  return {map,errors};
+}
+async function ingest(list) {
+  if(state.importing||!list.length)return;
+  state.importing=true;
+  $("addFolder").disabled=$("addFiles").disabled=$("resetIndex").disabled=true;
+  $("feedback").textContent="Membaca file dan tag…";
+  let added=0,duplicates=0,ignored=0,tagged=0;
+  try {
+    const {map,errors}=await collectMetadata(list);
+    for(const file of list){
+      if(file.name===manifestName)continue;
+      const entry=entryFromFile(file);
+      if(!entry){ignored++;continue;}
+      const metadata=map.get(entry.path);
+      if(metadata){Object.assign(entry,metadata);if(entry.tags.length)tagged++;}
+      if(files.has(entry.id)){
+        if(metadata){Object.assign(files.get(entry.id),metadata);if(currentPreview.id===entry.id)currentPreview.id=null;}
+        duplicates++;continue;
+      }
+      files.set(entry.id,entry);added++;
+    }
+    $("feedback").textContent=[added+" file ditambahkan",tagged?tagged+" file dengan tag":"",duplicates?duplicates+" duplikat dilewati":"",ignored?ignored+" file nonmedia dilewati":"",errors?errors+" file metadata tidak valid":""].filter(Boolean).join(" · ")+".";
+  }finally{
+    state.importing=false;
+    $("addFolder").disabled=$("addFiles").disabled=false;
+    render();
+  }
+}
+function button(text,klass,action) {
+  const b=element("button",text,klass);b.type="button";b.addEventListener("click",action);return b;
+}
+function renderSources() {
+  const counts=new Map();
+  for(const e of files.values()) counts.set(e.source,(counts.get(e.source)||0)+1);
+  if(state.source!=="all"&&!counts.has(state.source)) state.source="all";
+  const parent=$("sources");parent.replaceChildren();
+  if(!files.size) return;
+  for(const [key,caption,n] of [["all","Semua folder",files.size],...[...counts].sort((a,b)=>sorts.compare(a[0],b[0])).map(([k,v])=>[k,k,v])]){
+    const b=button(null,"source",()=>{state.source=key;render();[...parent.children].find(n=>n.dataset.source===key)?.focus();});
+    const leaf=caption.split("/").at(-1);
+    const display=key==="all"||[...counts.keys()].some(other=>other!==key&&other.split("/").at(-1)===leaf)?caption:leaf;
+    b.title=caption;
+    b.dataset.source=key;
+    b.setAttribute("aria-pressed",String(state.source===key));b.append(element("span",display),element("span",n));parent.append(b);
+  }
+}
+function preview(entry) {
+  const nextId=entry?.id??null;
+  if(nextId===currentPreview.id) return;
+  const stage=$("stage"),detail=$("detail"),status=$("previewStatus");
+  stage.replaceChildren();detail.replaceChildren();status.textContent="";
+  if(currentPreview.url) URL.revokeObjectURL(currentPreview.url);
+  currentPreview={id:nextId,url:null};
+  $("detailKind").textContent=entry?tags[entry.kind]:"";
+  if(!entry){stage.textContent="Pilih satu file untuk melihatnya.";return;}
+  const url=URL.createObjectURL(entry.file);currentPreview.url=url;
+  const media=document.createElement(entry.kind==="image"?"img":entry.kind);
+  if(entry.kind==="image") media.alt="Pratinjau "+entry.name;
+  else {media.controls=true;media.preload="metadata";}
+  media.addEventListener("error",()=>{
+    if(currentPreview.url!==url)return;
+    stage.textContent="Format ini tidak bisa dipratinjau di browser.";
+    status.textContent="File tetap ada di indeks. Gunakan Simpan salinan untuk membukanya di aplikasi lain.";
+  });
+  media.src=url;stage.append(media);
+  detail.append(element("h3",entry.name),element("p",entry.path,"help"));
+  if(entry.description)detail.append(element("p",entry.description,"media-desc"));
+  if(entry.tags.length){
+    const tagGroup=element("div",null,"file-tags");
+    tagGroup.setAttribute("aria-label","Tag metadata");
+    for(const tag of entry.tags)tagGroup.append(element("span",tag,"file-tag"));
+    detail.append(tagGroup);
+  }
+  const dl=element("dl");
+  for(const [label,value] of [["Jenis",(entry.ext||tags[entry.kind]).toUpperCase()],["Ukuran",prettySize(entry.file.size)],["Diubah",dateFmt.format(entry.modifiedAt)]]){
+    const div=element("div");div.append(element("dt",label),element("dd",value));dl.append(div);
+  }
+  const link=element("a","Simpan salinan file","original");link.href=url;link.download=entry.name;
+  detail.append(dl,link);
+}
+function render() {
+  renderSources();
+  $("resetIndex").disabled=!files.size||state.importing;
+  $("clearQuery").hidden=!state.query;
+  for(const b of $("kinds").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.kind===state.kind));
+  const matched=[...files.values()].filter(entry=>matchesMedia(entry,state)).sort((a,b)=>sorts.compare(a.name,b.name)||sorts.compare(a.path,b.path));
+  const selected=matched.find(e=>e.id===state.selected);
+  if(!selected)state.selected=null;
+  $("count").textContent=matched.length+" hasil dari "+files.size+" file";
+  $("examples").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.query===state.query)));
+  const target=$("results");target.replaceChildren();
+  if(!matched.length){
+    const empty=element("div",null,"empty");
+    empty.append(element("strong",files.size?"Belum ada yang cocok":"Belum ada media"),element("span",files.size?"Ubah kata kunci atau pilih folder lain.":"Pilih folder project untuk menampilkan file media."));
+    target.append(empty);
+  }
+  const frag=document.createDocumentFragment();
+  for(const e of matched){
+    const b=button(null,"row",()=>{
+      state.selected=e.id;
+      target.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
+      b.setAttribute("aria-pressed","true");preview(e);
+    });
+    b.setAttribute("aria-pressed",String(e.id===state.selected));
+    const icon=element("span",e.ext.toUpperCase().slice(0,4)||tags[e.kind].slice(0,3),"kind");icon.dataset.kind=e.kind;
+    const middle=element("span");middle.append(element("span",e.name,"file-name"));
+    const folder=e.path.includes("/")?e.path.slice(0,e.path.lastIndexOf("/")):e.source;
+    const sub=element("span",folder,"filepath");sub.title=folder;middle.append(sub);
+    const date=element("span",dateFmt.format(e.modifiedAt),"date");date.title="Terakhir diubah";
+    if(e.tags.length&&state.query.trim()){
+      const words=fold(state.query).split(/\s+/).filter(Boolean);
+      const hit=e.tags.filter(tag=>words.some(word=>(tagAliases.get(word)||word)===tag));
+      if(hit.length)middle.append(element("span",hit.join(" · "),"match-tag"));
+    }
+    b.append(icon,middle,date);frag.append(b);
+  }
+  target.append(frag);
+  preview(selected);
+}
+for(const [trigger,input] of [["addFolder","folderInput"],["addFiles","filesInput"]]){
+  $(trigger).addEventListener("click",()=>$(input).click());
+  $(input).addEventListener("change",e=>{const batch=Array.from(e.target.files);e.target.value="";return ingest(batch);});
+}
+$("query").addEventListener("input",e=>{state.query=e.target.value;render();});
+$("examples").addEventListener("click",e=>{
+  const sample=e.target.closest("button[data-query]")?.dataset.query;
+  if(sample){$("query").value=sample;state.query=sample;render();$("query").focus();}
+});
+$("clearQuery").addEventListener("click",()=>{$("query").value="";state.query="";render();$("query").focus();});
+$("kinds").addEventListener("click",e=>{
+  const kind=e.target.closest("button[data-kind]")?.dataset.kind;
+  if(kind){state.kind=kind;render();}
+});
+$("resetIndex").addEventListener("click",()=>{
+  if(state.importing)return;
+  files.clear();Object.assign(state,{query:"",kind:"all",source:"all",selected:null});$("query").value="";
+  $("feedback").textContent="Indeks dikosongkan. File asli tidak diubah.";render();
+});
+render();
+</script></body></html>

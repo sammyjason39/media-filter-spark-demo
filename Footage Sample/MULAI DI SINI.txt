@@ -1,0 +1,7 @@
+FOOTAGE SAMPLE | MEDIA FILTER
+
+Ekstrak ZIP, buka Media Filter, lalu Pilih folder > Footage Sample. Ada 15 video MP4, 4 gambar JPG, dan 4 audio WAV dalam 7 folder. Cari human untuk melihat media bertag orang. Cari opening untuk melihat tiga klip talking head.
+
+Tanggal modifikasi contoh sengaja diset ke 10, 12, dan 14 Desember 2026 untuk demo filter, bukan tanggal rekaman. Jika extractor mengubah tanggal, cek kolom Diubah.
+
+Lihat KREDIT DAN LISENSI.md sebelum memakai footage di luar demo.
